@@ -1,0 +1,24 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+    <h2>{{ kategoriya.nomi }} bo'yicha Yangiliklar</h2>
+    <p class="detail-label">Jami: {{ yangiliklar|length }} ta maqola</p>
+    <hr>
+
+    {% for yangilik in yangiliklar %}
+        <div class="content-box">
+            <a href="{% url 'yangilik_detail' kategoriya_slug=kategoriya.slug yangilik_slug=yangilik.slug %}">
+                {{ yangilik.sarlavha }}
+            </a>
+            <p style="color: #666; font-size: 14px; margin-top: 5px;">
+                <small>{{ yangilik.nashr_sanasi|date:"Y-m-d H:i" }}</small> |
+                {{ yangilik.qisqa_tavsif|truncatewords:20 }}
+            </p>
+        </div>
+    {% empty %}
+        <p>Bu kategoriyada hozircha hech qanday yangilik mavjud emas.</p>
+    {% endfor %}
+
+    <a href="{% url 'kategoriyalar_list' %}" class="back-link">← Orqaga (Barcha Kategoriyalar)</a>
+
+{% endblock content %}

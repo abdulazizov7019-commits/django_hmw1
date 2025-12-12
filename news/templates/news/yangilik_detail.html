@@ -1,0 +1,28 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block content %}
+    <h2>{{ yangilik.sarlavha }}</h2>
+    <hr>
+
+    <div class="detail-item">
+        <span class="detail-label">Kategoriya:</span> {{ yangilik.kategoriya.nomi }}
+    </div>
+    <div class="detail-item">
+        <span class="detail-label">Nashr sanasi:</span> {{ yangilik.nashr_sanasi|date:"Y-m-d H:i" }}
+    </div>
+
+    {% if yangilik.rasm %}
+        <img src="{{ yangilik.rasm.url }}" alt="{{ yangilik.sarlavha }}" class="yangilik-rasmi">
+    {% endif %}
+
+    <h3 style="margin-top: 30px;">To'liq Kontent:</h3>
+    <div style="line-height: 1.6; padding: 15px; border-left: 3px solid #007bff; background-color: #f9f9f9;">
+        <p>{{ yangilik.kontent|linebreaksbr }}</p>
+    </div>
+
+    <a href="{% url 'yangiliklar_list' kategoriya_slug=yangilik.kategoriya.slug %}" class="back-link">
+        ← {{ yangilik.kategoriya.nomi }} sahifasiga qaytish
+    </a>
+
+{% endblock content %}

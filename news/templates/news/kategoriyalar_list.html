@@ -1,0 +1,17 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+    <h2>{% if sahifa_sarlavhasi %}{{ sahifa_sarlavhasi }}{% else %}Kategoriyalar{% endif %}</h2>
+    <hr>
+
+    {% for kategoriya in kategoriyalar %}
+        <div class="content-box">
+            <a href="{% url 'yangiliklar_list' kategoriya_slug=kategoriya.slug %}">
+                {{ kategoriya.nomi }}
+            </a>
+        </div>
+    {% empty %}
+        <p>Hozircha hech qanday kategoriya mavjud emas.</p>
+    {% endfor %}
+
+{% endblock content %}
